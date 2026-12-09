@@ -86,8 +86,10 @@ async function main() {
 
   const transporter = createMailer();
   if (!transporter) {
-    console.error('\n❌ Email not configured. Set SMTP_HOST, SMTP_USER and SMTP_PASS (see .env.example).');
-    process.exit(1);
+    // Not a crash: failing here made GitHub send a "run failed" email every single day.
+    // Surface it as a visible warning on the run instead, and exit cleanly.
+    console.warn('\n::warning title=Daily Stalker::Email not sent — SMTP_HOST, SMTP_USER and SMTP_PASS secrets are not set (see .env.example).');
+    return;
   }
 
   const anySimulated = results.some(r => r.simulated);
