@@ -221,7 +221,7 @@ The user relies on this app to find the *real* cheapest fares. Fake or misleadin
 
 Standalone Node ESM package (NOT part of the Next.js build). Run by `.github/workflows/daily-stalker.yml`.
 
-- **Schedule:** `cron: '0 22 * * *'` = 01:00 Riyadh (UTC+3). GitHub cron is UTC-only, can lag 5–30 min, and only runs from the repo default branch (currently the feature branch itself).
+- **Schedule: currently DISABLED (commented out) until the keys/secrets are ready.** When enabled: `cron: '0 22 * * *'` = 01:00 Riyadh (UTC+3). GitHub cron is UTC-only, can lag 5–30 min, and only runs from the repo default branch (currently the feature branch itself).
 - **Sources:** Skyscanner (RapidAPI) + Amadeus are real price sources. Google Flights / Trip.com have no public price API → deep links only.
 - **Simulation is OFF by default** (`ALLOW_SIMULATION=true` for demos). Live and simulated data are never mixed; estimates are labelled in the email and subject.
 - **Quota safety:** global concurrency limiter (`CONCURRENCY`), retry/backoff on 429/5xx, hard cap `SKYSCANNER_MAX_CALLS`. Amadeus uses one calendar call per destination (`/v1/shopping/flight-dates`) then prices the 2 cheapest days.
